@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exposição Virtual: Movimentos Musicais Negros</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de Fonte Global */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Fundo levemente cinza */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1e293b', /* Slate 800 */
+                        'accent-gold': '#d97706', /* Amber 700 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+
+    <!-- Cabeçalho (Header) da Exposição -->
+    <header class="bg-primary-dark shadow-xl text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                Vozes e Ritmos: Movimentos Musicais Negros
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-gray-300">
+                Uma jornada pela história e influência da música negra no Brasil e no mundo.
+            </p>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Componente Reutilizável para um Movimento Musical -->
+        <template id="music-movement-template">
+            <section class="movement-section bg-white rounded-xl shadow-lg p-6 mb-12 border-t-8 border-accent-gold">
+                <h2 class="text-3xl font-bold text-primary-dark mb-6 border-b pb-2">
+                    [Nome do Movimento]
+                </h2>
+
+                <!-- Layout Principal: Texto e Mídia -->
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Coluna de Texto e Áudio -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-700">História e Significado</h3>
+                        <!-- Placeholder do Texto -->
+                        <p class="text-gray-600 leading-relaxed text-justify">
+                            [Este é o placeholder para o texto descritivo sobre o movimento musical. Use este espaço para detalhar suas origens, impacto cultural e principais artistas. O texto deve ser preenchido aqui, garantindo um bom fluxo de leitura e parágrafos bem definidos.]
+                        </p>
+
+                        <!-- Placeholder de Áudio -->
+                        <div class="bg-gray-100 p-4 rounded-lg shadow-inner">
+                            <h3 class="text-xl font-semibold text-gray-700 mb-3">Exemplo Musical</h3>
+                            <audio controls class="w-full rounded-md shadow-md">
+                                <source src="https://convertio.co/pt/mp3-ogg/" type="audio/mpeg">
+                                Seu navegador não suporta o elemento de áudio.
+                            </audio>
+                            <p class="text-sm text-gray-500 mt-2">[Insira aqui o nome da faixa ou artista do áudio.]</p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna de Imagem e Vídeo -->
+                    <div class="space-y-6">
+                        
+                        <!-- Placeholder da Imagem -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-700 mb-3">Imagens Chave</h3>
+                            <!-- Use um placeholder temporário para a imagem. Substitua pelo URL da sua imagem. -->
+                            <img 
+                                src="https://placehold.co/600x400/100/fff?text=Imagem+Placeholder" 
+                                alt="Imagem representativa do movimento musical [Nome do Movimento]"
+                                class="w-full h-auto object-cover rounded-lg shadow-lg transition duration-300 hover:shadow-xl"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/94a3b8/fff?text=Imagem+Indispon%C3%ADvel';"
+                            >
+                            <p class="text-sm text-gray-500 mt-2">[Legenda da imagem. Créditos fotográficos.]</p>
+                        </div>
+
+                        <!-- Placeholder do Vídeo -->
+                        <div>
+                            <h3 class="text-2xl font-semibold text-gray-700 mb-3">Documentário / Análise</h3>
+                            <!-- O iframe do YouTube é o formato mais comum. Ajuste a URL e proporção. -->
+                            <div class="aspect-w-16 aspect-h-9 relative" style="padding-top: 56.25%;">
+                                <iframe 
+                                    class="absolute inset-0 w-full h-full rounded-lg shadow-xl"
+                                    src="https://www.youtube.com/e/dQw4w9WgXcQ" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen
+                                ></iframe>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">[Título ou descrição breve do vídeo.]</p>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- Fim do Layout Principal -->
+            </section>
+        </template>
+        <!-- Fim do Componente Reutilizável -->
+
+
+        <!-- EXEMPLO 1: SAMBA -->
+        <section id="samba" class="bg-white rounded-xl shadow-lg p-8 mb-12 border-t-8 border-accent-gold transition duration-500 transform hover:scale-[1.01]">
+            <h2 class="text-4xl font-extrabold text-primary-dark mb-8 border-b-4 border-accent-gold pb-3">
+                1. Samba: A Alma do Brasil
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                
+                <!-- Coluna de Texto e Áudio -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Origens e Evolução</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg text-justify">
+                        O Samba é, indiscutivelmente, um dos pilares da identidade musical brasileira. Nascido nas comunidades afro-brasileiras do Rio de Janeiro, especialmente na Pequena África, ele sintetiza ritmos africanos com influências europeias. É um gênero que celebra a resistência, a comunidade e a alegria, sendo a trilha sonora do Carnaval e de inúmeros aspectos da vida nacional. Sua evolução deu origem a diversos subgêneros, como o partido-alto, o samba-enredo e a bossa nova.
+                    </p>
+
+                    <!-- Placeholder de Áudio -->
+                    <div class="bg-gray-50 p-5 rounded-xl shadow-inner border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">Exemplo Musical</h3>
+                        <audio controls class="w-full rounded-full shadow-md">
+                            <!-- Substitua o src pela URL do seu arquivo de áudio -->
+                            <source src="https://www.youtube.com/watch?v=zRc9fLDK3cY" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** "Aquarela do Brasil" por [Artista do Exemplo]</p>
+                    </div>
+                </div>
+
+                <!-- Coluna de Imagem e Vídeo -->
+                <div class="space-y-6">
+                    
+                    <!-- Placeholder da Imagem -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Roda de Samba</h3>
+                        <img 
+                            src="https://placehold.co/600x400/92400e/fff?text=Roda+de+Samba" 
+                            alt="Imagem de uma roda de samba tradicional no Brasil"
+                            class="w-full h-auto object-cover rounded-xl shadow-2xl border-4 border-white"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/94a3b8/fff?text=Imagem+Indispon%C3%ADvel';"
+                        >
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Fotografia de uma roda de samba na década de 1950.</p>
+                    </div>
+
+                    <!-- Placeholder do Vídeo -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Documentário: O Legado</h3>
+                        <!-- Use um iframe para incorporar o vídeo -->
+                        <div class="relative w-full" style="padding-top: 56.25%;">
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full rounded-xl shadow-2xl"
+                                src="https://www.youtube.com/watch?v=XhWwm8HgGKM" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Vídeo documentário sobre o legado de Cartola.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- EXEMPLO 2: RAP -->
+        <section id="rap" class="bg-white rounded-xl shadow-lg p-8 mb-12 border-t-8 border-accent-gold transition duration-500 transform hover:scale-[1.01]">
+            <h2 class="text-4xl font-extrabold text-primary-dark mb-8 border-b-4 border-accent-gold pb-3">
+                2. Rap: Voz de Protesto e Consciência
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                
+                <!-- Coluna de Texto e Áudio -->
+                <div class="space-y-6 order-2 md:order-1">
+                    <h3 class="text-2xl font-semibold text-gray-800">Cultura Hip-Hop e Narrativa Urbana</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg text-justify">
+                        O Rap (Rhythm and Poetry) emergiu no cenário musical global como um pilar da cultura Hip-Hop, nascido nos guetos de Nova York. No Brasil, ele se estabeleceu como uma poderosa ferramenta de denúncia social e auto-afirmação. Suas letras são crônicas afiadas da realidade periférica, abordando temas como racismo, desigualdade e violência policial, mas também promovendo a união e a educação. O ritmo e a poesia do Rap continuam a ser uma força motriz de transformação social.
+                    </p>
+
+                    <!-- Placeholder de Áudio -->
+                    <div class="bg-gray-50 p-5 rounded-xl shadow-inner border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">Exemplo Musical</h3>
+                        <audio controls class="w-full rounded-full shadow-md">
+                            <!-- Substitua o src pela URL do seu arquivo de áudio -->
+                            <source src="https://www.youtube.com/watch?v=68A8p54BPa4" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** "Sobrevivendo no Inferno" por [Artista do Exemplo]</p>
+                    </div>
+                </div>
+
+                <!-- Coluna de Imagem e Vídeo -->
+                <div class="space-y-6 order-1 md:order-2">
+                    
+                    <!-- Placeholder da Imagem -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">MCs e Batalhas</h3>
+                        <img 
+                            src="https://placehold.co/600x400/1e293b/fff?text=Cultura+Hip-Hop" 
+                            alt="Imagem de um MC no palco ou em uma batalha de rimas"
+                            class="w-full h-auto object-cover rounded-xl shadow-2xl border-4 border-white"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/94a3b8/fff?text=Imagem+Indispon%C3%ADvel';"
+                        >
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Grafiteiro em ação, representando a arte urbana.</p>
+                    </div>
+
+                    <!-- Placeholder do Vídeo -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Entrevista com Rapper</h3>
+                        <!-- Use um iframe para incorporar o vídeo -->
+                        <div class="relative w-full" style="padding-top: 56.25%;">
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full rounded-xl shadow-2xl"
+                                src="https://www.youtube.com/playlist?list=PLDAL76adxGLgP4QUfUu4WQI4rdvs9tBHg" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Análise da evolução do Rap nacional.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EXEMPLO 3: FUNK (Carioca) -->
+        <section id="funk" class="bg-white rounded-xl shadow-lg p-8 mb-12 border-t-8 border-accent-gold transition duration-500 transform hover:scale-[1.01]">
+            <h2 class="text-4xl font-extrabold text-primary-dark mb-8 border-b-4 border-accent-gold pb-3">
+                3. Funk: O Ritmo das Favelas
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                
+                <!-- Coluna de Texto e Áudio -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Do Miami Bass à Batida Perfeita</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg text-justify">
+                        O Funk Carioca, embora tenha suas raízes no Funk e no Miami Bass dos Estados Unidos, desenvolveu uma identidade sonora e cultural única nas comunidades do Rio de Janeiro. Caracterizado por batidas pesadas e letras que falam diretamente sobre a vida, o desejo, o poder e a realidade social das periferias, ele se tornou um fenômeno de massa. Mais do que música, o Funk é uma manifestação cultural que gera economia, dança e empoderamento dentro de suas comunidades de origem.
+                    </p>
+
+                    <!-- Placeholder de Áudio -->
+                    <div class="bg-gray-50 p-5 rounded-xl shadow-inner border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-700 mb-3">Exemplo Musical</h3>
+                        <audio controls class="w-full rounded-full shadow-md">
+                            <!-- Substitua o src pela URL do seu arquivo de áudio -->
+                            <source src="https://soundcloud.com/1canaldofunk" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Batida de Tamborzão Clássica de [Artista do Exemplo]</p>
+                    </div>
+                </div>
+
+                <!-- Coluna de Imagem e Vídeo -->
+                <div class="space-y-6">
+                    
+                    <!-- Placeholder da Imagem -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">Baile Funk</h3>
+                        <img 
+                            src="https://placehold.co/600x400/f59e0b/fff?text=Baile+Funk" 
+                            alt="Imagem de um baile funk em uma comunidade"
+                            class="w-full h-auto object-cover rounded-xl shadow-2xl border-4 border-white"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/94a3b8/fff?text=Imagem+Indispon%C3%ADvel';"
+                        >
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Público dançando em um baile funk.</p>
+                    </div>
+
+                    <!-- Placeholder do Vídeo -->
+                    <div>
+                        <h3 class="2xl font-semibold text-gray-800 mb-3">A Dança e a Batida</h3>
+                        <!-- Use um iframe para incorporar o vídeo -->
+                        <div class="relative w-full" style="padding-top: 56.25%;">
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full rounded-xl shadow-2xl"
+                                src="https://www.youtube.com/@sobrefunkoficial" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">**Placeholder:** Tutorial de passos de dança de Funk.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de CTA para Adicionar Mais -->
+        <div class="text-center py-10">
+            <h3 class="text-2xl font-medium text-gray-700">Adicione mais movimentos!</h3>
+            <p class="text-gray-500 mt-2">Copie e cole uma das seções acima (ou o template) para incluir Jazz, Blues, Reggae, Maracatu ou qualquer outro ritmo que você escolher.</p>
+        </div>
+
+    </main>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm">
+            <p>&copy; 2025 Exposição Virtual: Movimentos Musicais Negros. Todos os direitos reservados.</p>
+            <p class="mt-1 text-gray-400">Desenvolvido com paixão e respeito pela história.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
